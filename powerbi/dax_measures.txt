@@ -1,0 +1,36 @@
+-- ========================================================
+-- Power BI DAX Measures Repository
+-- Create inside a dedicated table named: _Measures
+-- ========================================================
+
+-- 1. Financial & Sales KPIs
+Total Revenue = SUM(Fact_Sales[GrossSales])
+
+Total Cost = SUM(Fact_Sales[TotalCost])
+
+Total Profit = SUM(Fact_Sales[NetProfit])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue], 0)
+
+Total Orders = DISTINCTCOUNT(Fact_Sales[OrderID])
+
+Units Sold = SUM(Fact_Sales[Quantity])
+
+Average Order Value (AOV) = DIVIDE([Total Revenue], [Total Orders], 0)
+
+-- 2. Operational & Return KPIs
+Total Refund Amount = SUM(Fact_Returns[RefundAmount])
+
+Total Returns Count = COUNT(Fact_Returns[ReturnKey])
+
+Return Rate % = DIVIDE(COUNT(Fact_Returns[ReturnKey]), COUNT(Fact_Sales[SalesKey]), 0)
+
+-- 3. Payment KPIs
+Total Collected Payments = SUM(Fact_Payments[AmountPaid])
+
+Payment Success Rate % = 
+DIVIDE(
+    CALCULATE(COUNT(Fact_Payments[PaymentKey]), Fact_Payments[PaymentStatus] IN {"Completed", "Success"}),
+    COUNT(Fact_Payments[PaymentKey]),
+    0
+)
